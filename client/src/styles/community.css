@@ -1,0 +1,33 @@
+.community { overflow: hidden; }
+.community::before {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse 60% 55% at 72% 50%, rgba(79,227,255,0.09), transparent 70%),
+              radial-gradient(ellipse 45% 45% at 80% 60%, rgba(198,255,61,0.07), transparent 70%);
+}
+.com-grid { position: relative; display: grid; grid-template-columns: 0.9fr 1.1fr; gap: clamp(32px, 6vw, 90px); align-items: center; }
+.com-copy h2 { font-size: clamp(2.4rem, 5.2vw, 4.4rem); margin: 18px 0 22px; }
+.com-copy > p { color: var(--muted); font-size: 1.05rem; max-width: 460px; }
+
+.com-flow { margin-top: 34px; display: grid; gap: 12px; max-width: 460px; }
+.com-step { display: flex; align-items: center; gap: 16px; padding: 14px 16px; border-radius: 16px; transition: transform 0.5s var(--ease), border-color 0.4s; }
+.com-step:hover { transform: translateX(8px); border-color: rgba(198,255,61,0.4); }
+.com-step .ic { width: 40px; height: 40px; flex: none; border-radius: 12px; display: grid; place-items: center; color: var(--lime); background: var(--lime-dim); border: 1px solid rgba(198,255,61,0.25); }
+.com-step:nth-child(2) .ic { color: var(--cyan); background: var(--cyan-dim); border-color: rgba(79,227,255,0.25); }
+.com-step b { display: block; font: 600 15px var(--font-display); letter-spacing: -0.01em; }
+.com-step span { font-size: 13.5px; color: var(--muted); }
+.com-cta { margin-top: 30px; }
+
+.net { position: relative; aspect-ratio: 5 / 4; border-radius: 28px; overflow: hidden; border: 1px solid var(--line-strong);
+  background: radial-gradient(circle at 50% 50%, rgba(198,255,61,0.06), transparent 60%), rgba(8,10,12,0.8);
+  box-shadow: 0 40px 100px -40px rgba(0,0,0,0.9); }
+.net::before { content: ''; position: absolute; inset: 0; opacity: 0.5;
+  background-image: radial-gradient(rgba(255,255,255,0.09) 1px, transparent 1px); background-size: 26px 26px;
+  mask-image: radial-gradient(circle at 50% 50%, #000 30%, transparent 80%); -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 30%, transparent 80%); }
+.net svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.net-label { position: absolute; z-index: 2; left: 16px; bottom: 14px; font: 400 10px var(--font-mono); letter-spacing: 0.14em; text-transform: uppercase; color: rgba(139,148,144,0.75); }
+.net-tag { position: absolute; z-index: 2; top: 16px; left: 16px; display: inline-flex; align-items: center; gap: 8px; padding: 7px 12px; border-radius: 999px; font: 500 11px var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--lime); background: rgba(0,0,0,0.5); border: 1px solid var(--line-strong); }
+.net-tag::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--lime); animation: ss-pulse 1.8s infinite; }
+.hub-ring { transform-box: fill-box; transform-origin: center; animation: ss-hub 3s ease-out infinite; }
+@keyframes ss-hub { 0% { transform: scale(0.6); opacity: 0.7; } 100% { transform: scale(2.2); opacity: 0; } }
+
+@media (max-width: 960px) { .com-grid { grid-template-columns: 1fr; } .net { aspect-ratio: 1 / 1; } }

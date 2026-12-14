@@ -1,0 +1,106 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+
+.ss-landing {
+  --bg: #050607;
+  --bg-2: #0a0c0e;
+  --graphite: #14171a;
+  --surface: rgba(255, 255, 255, 0.035);
+  --line: rgba(255, 255, 255, 0.08);
+  --line-strong: rgba(255, 255, 255, 0.16);
+  --lime: #c6ff3d;
+  --lime-dim: rgba(198, 255, 61, 0.14);
+  --cyan: #4fe3ff;
+  --cyan-dim: rgba(79, 227, 255, 0.12);
+  --text: #f4f6f3;
+  --muted: #8b9490;
+  --danger: #ff5d5d;
+  --font-display: 'Space Grotesk', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  line-height: 1.6;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+.ss-landing *,
+.ss-landing *::before,
+.ss-landing *::after { box-sizing: border-box; }
+
+.ss-landing a { color: inherit; text-decoration: none; }
+.ss-landing h1, .ss-landing h2, .ss-landing h3, .ss-landing h4 {
+  font-family: var(--font-display);
+  margin: 0;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+.ss-landing p { margin: 0; }
+html { scroll-behavior: smooth; }
+section[id] { scroll-margin-top: 80px; }
+
+.container { width: min(1360px, 100% - 64px); margin-inline: auto; }
+.section { position: relative; padding: clamp(72px, 10vw, 140px) 0; }
+
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.16em;
+  text-transform: uppercase; color: var(--lime);
+}
+.eyebrow::before {
+  content: ''; width: 24px; height: 1px; background: var(--lime);
+}
+
+.text-lime {
+  background: linear-gradient(100deg, var(--lime) 20%, var(--cyan) 100%);
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent; color: transparent;
+}
+
+/* Buttons */
+.btn {
+  position: relative; display: inline-flex; align-items: center; justify-content: center;
+  gap: 10px; padding: 14px 26px; border-radius: 999px; border: 1px solid transparent;
+  font: 600 15px/1 var(--font-body); cursor: pointer; overflow: hidden;
+  transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease), background 0.3s, border-color 0.3s;
+  white-space: nowrap;
+}
+.btn:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
+.btn-primary { background: var(--lime); color: #0a0d05; box-shadow: 0 0 0 0 var(--lime-dim); }
+.btn-primary:hover { box-shadow: 0 10px 40px -8px rgba(198, 255, 61, 0.55); transform: translateY(-2px); }
+.btn-primary::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(110deg, transparent 30%, rgba(255,255,255,0.55) 50%, transparent 70%);
+  transform: translateX(-120%); transition: transform 0.7s var(--ease);
+}
+.btn-primary:hover::after { transform: translateX(120%); }
+.btn-ghost { background: var(--surface); border-color: var(--line-strong); color: var(--text); backdrop-filter: blur(10px); }
+.btn-ghost:hover { border-color: var(--lime); background: var(--lime-dim); transform: translateY(-2px); }
+.btn svg { transition: transform 0.35s var(--ease); }
+.btn:hover svg { transform: translateX(3px); }
+
+.glass {
+  background: linear-gradient(145deg, rgba(255,255,255,0.06), rgba(255,255,255,0.015));
+  border: 1px solid var(--line);
+  backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+  border-radius: 20px;
+}
+
+/* Shared keyframes */
+@keyframes ss-float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+@keyframes ss-pulse { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.4; transform: scale(1.5); } }
+@keyframes ss-spin { to { transform: rotate(360deg); } }
+@keyframes ss-drift { 0%,100% { transform: translate3d(0,0,0) scale(1); } 50% { transform: translate3d(40px,-30px,0) scale(1.15); } }
+@keyframes ss-dash { to { stroke-dashoffset: -40; } }
+@keyframes ss-blink { 50% { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .ss-landing *, .ss-landing *::before, .ss-landing *::after {
+    animation-duration: 0.001ms !important; animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  html { scroll-behavior: auto; }
+}

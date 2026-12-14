@@ -1,0 +1,59 @@
+
+.phone-intel-heading {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 24px 0 12px;
+  color: var(--text, inherit);
+  font-size: 15px;
+}
+
+.phone-intel-panel {
+  padding: 18px;
+  border-radius: 16px;
+  margin-top: 16px;
+}
+
+.phone-intel-panel h4 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 12px;
+}
+
+.phone-intel-panel p {
+  line-height: 1.65;
+}
+
+.phone-intel-panel small {
+  opacity: 0.7;
+  line-height: 1.5;
+}
+
+.phone-intel-categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.phone-intel-categories span {
+  border: 1px solid var(--border, rgba(255,255,255,.12));
+  border-radius: 999px;
+  padding: 6px 10px;
+  font-size: 12px;
+}
+
+.phone-intel-report {
+  border-top: 1px solid var(--border, rgba(255,255,255,.12));
+  padding: 12px 0;
+}
+
+.phone-intel-report p {
+  margin: 6px 0;
+  font-size: 13px;
+}
+
+.phone-intel-report small {
+  font-size: 11px;
+}

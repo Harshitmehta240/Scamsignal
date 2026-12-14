@@ -1,0 +1,113 @@
+/* UPI intelligence panel. Only adds new, upi-prefixed classes. Reuses existing theme variables. */
+
+.upi-intel .verdict.upi-neutral { --c: var(--cyan); }
+.upi-intel .verdict.upi-unknown { --c: var(--muted); }
+
+.upi-intel .upi-message { margin: 14px 2px 0; font-size: 14.5px; line-height: 1.55; color: var(--muted); }
+
+.upi-intel .upi-h {
+  margin: 26px 0 10px;
+  font: 600 12px var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.upi-intel .upi-panel {
+  text-align: left;
+  padding: 16px 18px;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+.upi-intel .upi-panel a,
+.upi-intel .upi-message a { color: var(--cyan); border-bottom: 1px solid rgba(79, 227, 255, 0.4); }
+
+.upi-intel .upi-muted { margin: 0; font-size: 13.5px; line-height: 1.55; color: var(--muted); }
+.upi-intel .upi-reports + .upi-muted,
+.upi-intel .upi-sources + .upi-muted { margin-top: 14px; }
+
+.upi-intel .upi-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.upi-intel .upi-chip {
+  padding: 3px 10px;
+  border-radius: 999px;
+  font: 500 11px var(--font-mono);
+  letter-spacing: 0.04em;
+  color: var(--cyan);
+  border: 1px solid rgba(79, 227, 255, 0.4);
+  background: rgba(79, 227, 255, 0.08);
+}
+
+.upi-intel .upi-reports,
+.upi-intel .upi-sources { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+
+.upi-intel .upi-reports li,
+.upi-intel .upi-sources li {
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.upi-intel .upi-rep-top,
+.upi-intel .upi-src-top,
+.upi-intel .upi-rep-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.upi-intel .upi-rep-top b,
+.upi-intel .upi-src-top b { font-size: 14.5px; }
+.upi-intel .upi-rep-top span,
+.upi-intel .upi-rep-foot span { font-size: 12.5px; color: var(--muted); }
+.upi-intel .upi-rep-foot a { font-size: 12.5px; }
+
+.upi-intel .upi-reports p,
+.upi-intel .upi-sources p {
+  margin: 8px 0;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.upi-intel .upi-src-kind { display: block; margin-top: 2px; font: 500 11px var(--font-mono); letter-spacing: 0.04em; color: var(--muted); }
+
+.upi-intel .upi-badge {
+  padding: 2px 9px;
+  border-radius: 999px;
+  font: 500 11px var(--font-mono);
+  letter-spacing: 0.03em;
+  color: var(--muted);
+  border: 1px solid var(--line-strong);
+  white-space: nowrap;
+}
+.upi-intel .upi-badge.available { color: var(--lime); border-color: rgba(198, 255, 61, 0.45); }
+.upi-intel .upi-badge.unavailable { color: #ffb23d; border-color: rgba(255, 178, 61, 0.45); }
+
+/* loading state */
+.upi-intel.upi-checking {
+  margin-top: 18px;
+  padding: 16px 18px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 14px;
+}
+.upi-intel .upi-spin,
+.upi-spin { animation: upi-spin 0.9s linear infinite; flex: none; }
+@keyframes upi-spin { to { transform: rotate(360deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .upi-spin { animation-duration: 3s; }
+}
+
+@media (max-width: 560px) {
+  .upi-intel .upi-panel { padding: 14px; }
+}

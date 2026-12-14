@@ -1,0 +1,52 @@
+.help { position: relative; }
+.help-shell {
+  position: relative; overflow: hidden; border-radius: 36px; padding: clamp(28px, 5vw, 64px);
+  border: 1px solid var(--line-strong);
+  background:
+    radial-gradient(ellipse 55% 70% at 0% 0%, rgba(255,93,93,0.10), transparent 65%),
+    radial-gradient(ellipse 50% 60% at 100% 100%, rgba(198,255,61,0.10), transparent 65%),
+    linear-gradient(160deg, rgba(20,24,27,0.9), rgba(8,10,12,0.95));
+}
+.help-shell::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0.35;
+  background-image: linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+  background-size: 56px 56px; mask-image: linear-gradient(180deg, #000, transparent 70%); -webkit-mask-image: linear-gradient(180deg, #000, transparent 70%);
+}
+.help-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 0.9fr 1.1fr; gap: clamp(32px, 5vw, 72px); align-items: start; }
+
+.help-copy h2 { font-size: clamp(2.3rem, 5vw, 4.2rem); margin: 18px 0 22px; }
+.help-copy > p { color: var(--muted); font-size: 1.05rem; max-width: 460px; }
+.help-copy .btn { margin-top: 30px; }
+
+.official { margin-top: 36px; display: flex; gap: 16px; padding: 18px; border-radius: 18px; background: rgba(0,0,0,0.4); border: 1px solid var(--line-strong); max-width: 480px; }
+.official .ic { flex: none; width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; color: #0a0d05; background: var(--lime); }
+.official b { display: block; font: 600 14px var(--font-display); margin-bottom: 4px; }
+.official p { font-size: 13.5px; color: var(--muted); }
+.official a { color: var(--cyan); border-bottom: 1px solid rgba(79,227,255,0.4); }
+.official .num { font: 600 15px var(--font-mono); color: var(--lime); }
+
+.help-cards { display: grid; gap: 12px; }
+.help-card {
+  position: relative; display: grid; grid-template-columns: 52px 1fr auto; gap: 18px; align-items: center;
+  padding: 20px 22px; border-radius: 20px; overflow: hidden; --tone: var(--lime);
+  background: rgba(255,255,255,0.03); border: 1px solid var(--line);
+  transition: transform 0.5s var(--ease), border-color 0.4s, background 0.4s;
+}
+.help-card::before { content: ''; position: absolute; left: 0; top: 18%; bottom: 18%; width: 3px; border-radius: 3px; background: var(--tone); box-shadow: 0 0 14px var(--tone); transition: top 0.5s var(--ease), bottom 0.5s var(--ease); }
+.help-card:hover { transform: translateX(10px); border-color: color-mix(in srgb, var(--tone) 50%, transparent); background: color-mix(in srgb, var(--tone) 6%, transparent); }
+.help-card:hover::before { top: 8%; bottom: 8%; }
+.help-card:nth-child(2) { --tone: #ffb23d; } .help-card:nth-child(3) { --tone: #ff5d5d; }
+.help-card:nth-child(4) { --tone: var(--cyan); } .help-card:nth-child(5) { --tone: #c9a6ff; }
+.help-card .ic { width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; color: var(--tone); background: color-mix(in srgb, var(--tone) 12%, transparent); border: 1px solid color-mix(in srgb, var(--tone) 28%, transparent); }
+.help-card h3 { font-size: 1.15rem; letter-spacing: -0.015em; }
+.help-card p { margin-top: 4px; font-size: 13.5px; color: var(--muted); }
+.help-card .go { color: var(--muted); transition: transform 0.4s var(--ease), color 0.3s; }
+.help-card:hover .go { color: var(--tone); transform: translate(3px, -3px); }
+
+@media (max-width: 960px) { .help-grid { grid-template-columns: 1fr; } }
+@media (max-width: 560px) {
+  .help-shell { border-radius: 26px; }
+  .help-card { grid-template-columns: 44px 1fr; padding: 16px; gap: 14px; }
+  .help-card .go { display: none; }
+  .official { flex-direction: column; }
+}

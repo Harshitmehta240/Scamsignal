@@ -1,0 +1,33 @@
+.why-grid { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: clamp(36px, 7vw, 110px); align-items: start; }
+.why-side { position: sticky; top: 120px; }
+.why-side h2 { font-size: clamp(2.4rem, 5.2vw, 4.4rem); margin: 18px 0 22px; }
+.why-side p { color: var(--muted); font-size: 1.05rem; max-width: 420px; }
+.why-seal {
+  margin-top: 36px; display: inline-flex; align-items: center; gap: 12px; padding: 12px 18px; border-radius: 14px;
+  border: 1px dashed var(--line-strong); font: 500 12px var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted);
+}
+.why-seal svg { color: var(--lime); }
+
+.why-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.why-item { position: relative; display: grid; grid-template-columns: 78px 1fr auto; gap: 20px; align-items: center; padding: 30px 0; border-bottom: 1px solid var(--line); cursor: default; }
+.why-item::before {
+  content: ''; position: absolute; left: 0; bottom: -1px; height: 1px; width: 100%; background: linear-gradient(90deg, var(--lime), var(--cyan));
+  transform: scaleX(0); transform-origin: left; transition: transform 0.7s var(--ease);
+}
+.why-item:hover::before { transform: scaleX(1); }
+.why-num { font: 700 clamp(2.4rem, 4vw, 3.4rem) var(--font-display); letter-spacing: -0.05em; color: transparent; -webkit-text-stroke: 1px var(--line-strong); transition: color 0.5s, -webkit-text-stroke-color 0.5s; }
+.why-item:hover .why-num { color: var(--lime); -webkit-text-stroke-color: var(--lime); }
+.why-item h3 { font-size: clamp(1.3rem, 2.2vw, 1.8rem); letter-spacing: -0.025em; transition: transform 0.5s var(--ease); }
+.why-item p { margin-top: 8px; color: var(--muted); font-size: 0.96rem; max-width: 460px; }
+.why-item:hover h3 { transform: translateX(8px); }
+.why-ico { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; color: var(--muted); border: 1px solid var(--line); transition: all 0.5s var(--ease); }
+.why-item:hover .why-ico { color: var(--lime); border-color: var(--lime); background: var(--lime-dim); transform: rotate(-8deg); }
+
+@media (max-width: 960px) {
+  .why-grid { grid-template-columns: 1fr; }
+  .why-side { position: static; }
+}
+@media (max-width: 560px) {
+  .why-item { grid-template-columns: 52px 1fr; gap: 14px; padding: 24px 0; }
+  .why-ico { display: none; }
+}

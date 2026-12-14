@@ -1,0 +1,45 @@
+.aw-head { display: flex; justify-content: space-between; align-items: end; gap: 32px; margin-bottom: clamp(36px, 6vw, 64px); flex-wrap: wrap; }
+.aw-head h2 { font-size: clamp(2.4rem, 5.4vw, 4.6rem); margin-top: 18px; }
+.aw-head p { color: var(--muted); max-width: 400px; }
+
+.aw-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 20px; }
+.aw-card {
+  --tone: var(--lime); position: relative; display: flex; flex-direction: column; overflow: hidden;
+  border-radius: 26px; background: var(--bg-2); border: 1px solid var(--line);
+  transition: transform 0.5s var(--ease), border-color 0.4s, box-shadow 0.5s var(--ease);
+}
+.aw-card:hover { transform: translateY(-6px); border-color: color-mix(in srgb, var(--tone) 45%, transparent); box-shadow: 0 30px 70px -30px color-mix(in srgb, var(--tone) 40%, transparent); }
+.aw-1 { grid-column: span 7; grid-row: span 2; }
+.aw-2 { grid-column: span 5; --tone: #ffb23d; }
+.aw-3 { grid-column: span 5; --tone: var(--cyan); }
+.aw-4 { grid-column: span 6; --tone: #c9a6ff; }
+.aw-5 { grid-column: span 6; --tone: #ff5d5d; }
+
+.aw-art {
+  position: relative; flex: 1; min-height: 190px; display: grid; place-items: center; overflow: hidden;
+  background: radial-gradient(circle at 50% 60%, color-mix(in srgb, var(--tone) 14%, transparent), transparent 70%), rgba(0,0,0,0.35);
+  border-bottom: 1px solid var(--line);
+}
+.aw-1 .aw-art { min-height: 320px; }
+.aw-art svg { width: min(78%, 300px); height: auto; overflow: visible; transition: transform 0.7s var(--ease); }
+.aw-card:hover .aw-art svg { transform: scale(1.06) rotate(-1.5deg); }
+.aw-art .tone-s { stroke: var(--tone); } .aw-art .tone-f { fill: var(--tone); }
+.aw-art .soft { stroke: rgba(255,255,255,0.22); }
+.aw-art .hook { transform-box: fill-box; transform-origin: 50% 0; animation: aw-swing 3.4s ease-in-out infinite; }
+@keyframes aw-swing { 0%,100% { transform: rotate(-6deg); } 50% { transform: rotate(6deg); } }
+.aw-art .blink { animation: ss-pulse 2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+
+.aw-body { padding: 24px 26px 26px; display: flex; flex-direction: column; gap: 10px; }
+.aw-tag { font: 500 11px var(--font-mono); letter-spacing: 0.16em; text-transform: uppercase; color: var(--tone); }
+.aw-card h3 { font-size: clamp(1.3rem, 2vw, 1.75rem); letter-spacing: -0.025em; }
+.aw-card p { color: var(--muted); font-size: 0.95rem; }
+.aw-more { margin-top: 6px; display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: var(--text); }
+.aw-more svg { transition: transform 0.4s var(--ease); color: var(--tone); }
+.aw-card:hover .aw-more svg { transform: translate(4px, -4px); }
+
+@media (max-width: 980px) {
+  .aw-1, .aw-2, .aw-3, .aw-4, .aw-5 { grid-column: span 12; grid-row: auto; }
+  .aw-1 .aw-art { min-height: 240px; }
+  .aw-4, .aw-5 { grid-column: span 6; }
+}
+@media (max-width: 640px) { .aw-4, .aw-5 { grid-column: span 12; } }

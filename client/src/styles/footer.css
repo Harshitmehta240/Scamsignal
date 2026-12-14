@@ -1,0 +1,13 @@
+.footer { position: relative; border-top: 1px solid var(--line); background: linear-gradient(180deg, var(--bg), #030404); padding: clamp(56px, 8vw, 96px) 0 28px; }
+.footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 40px; }
+.footer-brand p { margin-top: 18px; max-width: 320px; color: var(--muted); font-size: 0.95rem; }
+.footer-brand .motto { margin-top: 22px; font: 500 12px var(--font-mono); letter-spacing: 0.18em; text-transform: uppercase; color: var(--lime); }
+.footer h4 { font: 500 12px var(--font-mono); letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); margin-bottom: 18px; }
+.footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.footer ul a { position: relative; font-size: 15px; color: var(--text); opacity: 0.8; transition: opacity 0.3s, color 0.3s, padding 0.4s var(--ease); }
+.footer ul a:hover { opacity: 1; color: var(--lime); padding-left: 6px; }
+.footer-bottom { margin-top: clamp(40px, 6vw, 72px); padding-top: 24px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 13px; color: var(--muted); }
+.footer-word { margin-top: 40px; font: 700 clamp(3.5rem, 15vw, 12rem) var(--font-display); letter-spacing: -0.06em; line-height: 0.85; text-align: center; color: transparent; -webkit-text-stroke: 1px rgba(255,255,255,0.08); user-select: none; overflow: hidden; }
+
+@media (max-width: 860px) { .footer-grid { grid-template-columns: 1fr 1fr; } .footer-brand { grid-column: span 2; } }
+@media (max-width: 480px) { .footer-grid { grid-template-columns: 1fr; } .footer-brand { grid-column: auto; } }
