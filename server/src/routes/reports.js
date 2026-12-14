@@ -3,7 +3,7 @@ import mongoose from 'mongoose';
 import rateLimit from 'express-rate-limit';
 import Report from '../models/Report.js';
 import Comment from '../models/Comment.js';
-import User from '../models/user.js';
+import User from '../models/User.js';
 import { requireAuth, optionalAuth } from '../middleware/auth.js';
 import { grantBadges } from '../utils/badges.js';
 import { normalizeTarget } from '../utils/normalize.js';

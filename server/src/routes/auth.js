@@ -2,7 +2,7 @@ import { Router } from 'express';
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 import rateLimit from 'express-rate-limit';
-import User from '../models/user.js';
+import User from '../models/User.js';
 import publicUser from '../utils/publicUser.js';
 import { optionalAuth } from '../middleware/auth.js';
 
